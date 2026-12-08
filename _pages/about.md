@@ -18,9 +18,10 @@ redirect_from:
 <span class='anchor' id='about-me'></span>
 I am currently a Ph.D. student at the [AIM group](http://www.ee.cuhk.edu.hk/~yxyuan/index.htm) at the [Department of Electronic Engineering](https://www.ee.cuhk.edu.hk/en-gb/), [The Chinese University of Hong Kong](https://www.cuhk.edu.hk/chinese/index.html), supervised by Prof. [Yixuan Yuan](http://www.ee.cuhk.edu.hk/~yxyuan/). Previously, I received my B.Eng. degree from the [Department of Control Science and Engineering](https://cse.tongji.edu.cn/), [College of Electronics and Information Engineering](https://see.tongji.edu.cn/) at [Tongji University](https://www.tongji.edu.cn/), guided by Prof. [Peng Qi](https://cse.tongji.edu.cn/6b/68/c15580a158568/page.htm).
 
-**Research interest:**
-
-AI-Native Healthcare Systems and Creativity in Robotics, with a focus on AI-Driven Medical Innovation, Embodied Healthcare Systems, and Robotic Interventional Therapy.
+<div class="research-interest">
+  <p class="research-interest__title"><i class="fas fa-microscope" aria-hidden="true"></i><strong>Research interest:</strong></p>
+  <p class="research-interest__text"><span>AI-Native Healthcare Systems</span> and <span>Creativity in Robotics,</span> <span>with a focus on</span> <span>AI-Driven Medical Innovation,</span> <span>Embodied Healthcare Systems,</span> <span>and Robotic Interventional Therapy.</span></p>
+</div>
 
 <span class='anchor' id='news'></span>
 # 🔥 News

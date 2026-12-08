@@ -119,6 +119,51 @@
   }
 }
 
+.page__content .research-interest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba($mulberry, 0.14);
+  border-radius: 10px;
+  background: mix(#fff, $mulberry, 96%);
+
+  p {
+    margin: 0;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    color: $mulberry;
+    font-size: 1.1em;
+    line-height: 1.4;
+  }
+
+  &__text {
+    text-wrap: balance;
+
+    // Keep each research phrase together when it fits on one line.
+    span {
+      display: inline-block;
+      max-width: 100%;
+    }
+  }
+
+  @include breakpoint($x-large) {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1rem 1.25rem;
+
+    &__text {
+      padding-left: 1.4rem;
+      border-left: 1px solid rgba($mulberry, 0.22);
+    }
+  }
+}
+
 .page__hero {
   position: relative;
   margin-bottom: 2em;

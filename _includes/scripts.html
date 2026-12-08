@@ -1,4 +1,35 @@
 <script src="assets/js/main.min.js"></script>
+<script>
+  $(function () {
+    var $nav = $("#site-nav");
+    var $toggle = $nav.find("button");
+
+    // Keep native fragment navigation, history and the sticky header offset.
+    $nav.find("a").off("click.smoothscroll");
+
+    $toggle.on("click", function () {
+      $toggle.attr("aria-expanded", $toggle.hasClass("close"));
+    });
+
+    function closeMenu() {
+      $nav.find(".hidden-links").addClass("hidden");
+      $toggle.removeClass("close").attr("aria-expanded", "false");
+    }
+
+    $(document).on("click", function (event) {
+      if ($toggle.hasClass("close") && !$(event.target).closest($toggle).length) {
+        closeMenu();
+      }
+    });
+
+    $nav.on("keydown", function (event) {
+      if (event.key === "Escape" && $toggle.hasClass("close")) {
+        closeMenu();
+        $toggle.trigger("focus");
+      }
+    });
+  });
+</script>
 
 {% include analytics.html %}
 {% include fetch_google_scholar_stats.html %}

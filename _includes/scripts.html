@@ -5,7 +5,35 @@
     var $toggle = $nav.find("button");
 
     // Keep native fragment navigation, history and the sticky header offset.
-    $nav.find("a").off("click.smoothscroll");
+    var $links = $nav.find("a").off("click.smoothscroll");
+    var current;
+
+    function updateCurrentSection() {
+      var root = document.documentElement;
+      var offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      var atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 1;
+      var next = $links[0];
+
+      $links.each(function () {
+        var section = document.getElementById(this.hash.slice(1));
+        if (!section) return;
+
+        var top = section.getBoundingClientRect().top;
+        if (top <= offset + 2 || atEnd) next = this;
+
+        // The last sections can share a scroll position. Honor the selected link.
+        if (atEnd && top >= offset - 2 && this.hash === location.hash) return false;
+      });
+
+      if (next !== current) {
+        $(current).removeAttr("aria-current");
+        $(next).attr("aria-current", "location");
+        current = next;
+      }
+    }
+
+    $(window).on("scroll resize hashchange load", updateCurrentSection);
+    updateCurrentSection();
 
     $toggle.on("click", function () {
       $toggle.attr("aria-expanded", $toggle.hasClass("close"));
